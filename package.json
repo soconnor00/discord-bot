@@ -1,0 +1,14 @@
+{
+  "name": "js-test-bot",
+  "version": "1.0.0",
+  "description": "A test bot for benchmarking against a similar bot written in c++.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Sean O'Connor",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^12.5.3"
+  }
+}
