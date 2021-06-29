@@ -60,7 +60,7 @@ client.on("message", message => {
     // Ping command for benchmarking
     if (command === "ping") {
         message.reply('Pong!')
-        .then(message.reply(`${Date.now() - message.createdTimestamp}ms`))
+        .then(message.reply(`${timeTaken = message.createdTimestamp - Date.now()}ms`))
         .then(console.log(`Responded to ${message.author.tag}'s ping in ${timeTaken}ms`));
     }
 
