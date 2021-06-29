@@ -1,13 +1,32 @@
 const Discord = require("discord.js");
 const config = require("./config.json");
+const ytdl = require("ytdl-core");
 
+// Discord client object
 const client = new Discord.Client();
 
-// Prefix for bot messages
-const prefix = "!";
+// // Map of server queues
+// const queues = new Map();
 
-// Sus phrases
-const sus = ['sus', 'among', 'amogus'];
+// async function bot_execute(message, args, serverQueue) {
+
+//     const voiceChannel = message.member.voice.channel;
+//     if (!voiceChannel) {
+//         return message.reply("You need to be in a voice channel to play music!");
+//     }
+
+//     const permissions = voiceChannel.permissionsFor(message.client.user);
+//     if (!permissions.has("CONNECT") || !permissions.has("SPEAK")) {
+//         return message.reply("I need permission to join and speak in your voice channel!");
+//     }
+
+//     const songInfo = await ytdl.getInfo(args[0]);
+//     const song = {
+//         title: songInfo.videoDetails.title,
+//         url: songInfo.videoDetails.video_url
+//     };
+    
+// }
 
 // Log when ready
 client.on('ready', () => {
@@ -20,29 +39,41 @@ client.on("message", message => {
     // Ignore message if it's from a bot
     if (message.author.bot) return; 
 
-    // Check for sus phrases
-    if (!message.content.startsWith(prefix)) {
-        for (var i = 0; i < sus.length; i++) {
-            if (message.content.toLowerCase().includes(sus[i])) {
+    // Check for sus phrases, if not sus, return
+    if (!message.content.startsWith(config.prefix)) {
+        for (var i = 0; i < config.sus_phrases.length; i++) {
+            if (message.content.toLowerCase().includes(config.sus_phrases[i])) {
                 message.reply(`https://youtu.be/MPiEAI5RTKM`)
                 .then(console.log(`${message.author.tag} is sus`));
                 return;
             }
         }
-        // Return if not found
+        // Not sus
         return;
     }
 
-    const commandBody = message.content.slice(prefix.length);
+    // Get command
+    const commandBody = message.content.slice(config.prefix.length);
     const args = commandBody.split(' ');
     const command = args.shift().toLowerCase();
 
     // Ping command for benchmarking
     if (command === "ping") {
-        const timeTaken = Date.now() - message.createdTimestamp;
-        message.reply(`Pong! ${timeTaken}ms`)
-        .then(console.log(`Responded to ${message.author.tag}'s ping`));
+        message.reply('Pong!')
+        .then(message.reply(`${Date.now() - message.createdTimestamp}ms`))
+        .then(console.log(`Responded to ${message.author.tag}'s ping in ${timeTaken}ms`));
     }
+
+    // // Handle Music
+    // else if (command === "play") {
+    //     bot_execute(message, args, queues.get(message.guild.id));
+    // }
+    // else if (command === "skip") {
+    //     bot_skip(message, queues.get(message.guild.id));
+    // }
+    // else if (command === "stop") {
+    //     bot_stop(message, queues.get(message.guild.id));
+    // }
 
     // Rickroll
     else if (command === "rickroll") {

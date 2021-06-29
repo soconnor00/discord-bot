@@ -9,6 +9,7 @@
   "author": "Sean O'Connor",
   "license": "ISC",
   "dependencies": {
-    "discord.js": "^12.5.3"
+    "discord.js": "^12.5.3",
+    "ffmpeg": "0.0.4"
   }
 }
