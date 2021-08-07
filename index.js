@@ -2,6 +2,9 @@ const Discord = require("discord.js");
 const config = require("./config.json");
 // const ytdl = require("ytdl-core");
 
+const result = require("dotenv").config();
+if (result.error) throw result.error;
+
 // Discord client object
 const client = new Discord.Client();
 
@@ -83,4 +86,4 @@ client.on("message", message => {
 
 });
 
-client.login(config.BOT_TOKEN);
+client.login(process.env.BOT_TOKEN);
