@@ -1,16 +1,22 @@
 {
-  "name": "js-test-bot",
-  "version": "1.0.0",
-  "description": "A test bot for benchmarking against a similar bot written in c++.",
+  "name": "js-bot",
+  "version": "2.0.0",
+  "description": "A discord bot written in JavaScript. Utilizes discord.js.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "updateDev": "node scripts/updateDevCommands.js",
+    "updateProd": "node scripts/updateProdCommands.js",
+    "clearDev": "node scripts/clearDevCommands.js"
   },
   "author": "Sean O'Connor",
   "license": "ISC",
   "dependencies": {
-    "discord.js": "^12.5.3",
-    "dotenv": "^10.0.0",
-    "ffmpeg": "0.0.4"
+    "@discordjs/builders": "^0.5.0",
+    "@discordjs/rest": "0.1.0-canary.0",
+    "discord-api-types": "^0.22.0",
+    "discord.js": "^13.1.0",
+    "dotenv": "^10.0.0"
   }
 }
