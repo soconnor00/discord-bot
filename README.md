@@ -1,5 +1,5 @@
 # discord-bot
-Discord bot written with NodeJS. Based on tutorial I found online.
+Discord bot written with NodeJS, primarily utilizes Discord.js. Includes support for slash commands.
 
 ## Requirements
 * NodeJs 16 or later
