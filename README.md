@@ -5,7 +5,7 @@ Discord bot written with NodeJS, primarily utilizes Discord.js. Includes support
 * NodeJs 16 or later
 
 ## Setup
-1. `npm i`
+1. `npm install`
 2. Create .env file and fill with this template: 
 ```
 BOT_TOKEN=<Your bot account's token>
@@ -17,6 +17,6 @@ GUILD_ID=<ID of guild you're using for testing>
 
 ## Updating Slash Commands
 Discord requires you to POST any new commands or changes to existing commands. I have included scripts to do this automatically:
-* To update slash commands in your development guild: `node run scripts/updateDevCommands.js`
-* To update slash commands across all guilds (will take up to an hour to propagate): `node run scripts/updateProdCommands.js`
-* To clear commands from development guild (avoids duplicate commands in dev guild): `node run scripts/clearDevCommands.js`
+* To update slash commands in your development guild: `node scripts/updateDevCommands.js`
+* To update slash commands across all guilds (will take up to an hour to propagate): `node scripts/updateProdCommands.js`
+* To clear commands from development guild (avoids duplicate commands in dev guild): `node scripts/clearDevCommands.js`
